@@ -135,7 +135,8 @@ def main():
     f, total, events = frame_fn(p)
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d_%H%M%S')
     print(f'[flag] #{n} {title}', flush=True)
-    mp4 = K.render(f, total, events, p['seed'], OUT / f'flag_{stamp}.mp4')
+    from studio3d import show
+    out = OUT / f'flag_{stamp}.mp4'; mp4 = show.render(p, out, flag, NAME) or K.render(f, total, events, p['seed'], out)
     if DRY: print('  [dry-run]', mp4); return
     pa = K.publish_at(['15:30', '18:30', '21:00'], K.today_count(LOG))
     vid = K.upload(mp4, title + ' #shorts', desc, tags, pa, category='27')

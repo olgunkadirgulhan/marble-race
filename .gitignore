@@ -12,3 +12,4 @@ chunks/
 dl_*/
 social/
 out/
+node_modules/
